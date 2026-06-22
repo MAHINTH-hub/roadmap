@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 LPA AI + Full Stack Roadmap</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --bg-body: #F3F4F6;
+            --bg-card: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+            --success: #10B981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+
+        header {
+            background-color: var(--bg-card);
+            padding: 2rem 5%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .progress-container {
+            width: 100%;
+            background-color: var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            height: 20px;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #333;
+            line-height: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2rem;
+            padding: 0 5%;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .info-card ul {
+            list-style-type: none;
+        }
+
+        .info-card li {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .info-card li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .month-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+        }
+
+        .month-card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .month-goal {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .check-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .check-group {
+            background: #F9FAFB;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .check-group h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Custom Checkbox */
+        label.checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 0.6rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        label.checkbox-label:hover {
+            color: var(--primary);
+        }
+
+        input[type="checkbox"] {
+            appearance: none;
+            background-color: #fff;
+            margin: 0;
+            font: inherit;
+            color: currentColor;
+            width: 1.15em;
+            height: 1.15em;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            display: grid;
+            place-content: center;
+            cursor: pointer;
+            transform: translateY(0.1em);
+            flex-shrink: 0;
+        }
+
+        input[type="checkbox"]::before {
+            content: "";
+            width: 0.65em;
+            height: 0.65em;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em var(--success);
+            transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+
+        input[type="checkbox"]:checked {
+            border-color: var(--success);
+        }
+
+        input[type="checkbox"]:checked::before {
+            transform: scale(1);
+        }
+        
+        input[type="checkbox"]:checked + span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .warning-box {
+            background-color: #FEF2F2;
+            border-left: 4px solid #EF4444;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 2rem;
+        }
+        .warning-box h4 { color: #B91C1C; margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>12 LPA AI + Full Stack Fresher Target</h1>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Deadline: April 2027</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+                <div class="progress-text" id="progressText">0% Completed</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="info-card">
+                <h3>Winning Stack</h3>
+                <ul>
+                    <li><strong>Frontend:</strong> HTML, CSS, JS, React</li>
+                    <li><strong>Backend:</strong> Java, Spring Boot</li>
+                    <li><strong>Database:</strong> MySQL</li>
+                    <li><strong>AI:</strong> OpenAI API, embeddings, RAG, LangChain basics</li>
+                    <li><strong>Tools:</strong> Git, GitHub, Docker basics, Deployment</li>
+                    <li><strong>Interview:</strong> DSA, Aptitude, OS, DBMS, CN, OOP</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Daily 5-Hour Rule</h3>
+                <ul>
+                    <li><strong>2 hrs:</strong> DSA (Patterns, Revision)</li>
+                    <li><strong>1.5 hrs:</strong> Dev (Build actual projects)</li>
+                    <li><strong>45 mins:</strong> Java / Backend / DB</li>
+                    <li><strong>30 mins:</strong> Interview Prep / Aptitude / Resume</li>
+                    <li><strong>15 mins:</strong> Revision / Next Day Plan</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>DSA Target (180-220)</h3>
+                <ul>
+                    <li>Arrays & Strings</li>
+                    <li>Hashing</li>
+                    <li>Two Pointers & Sliding Window</li>
+                    <li>Stack / Queue</li>
+                    <li>Binary Search</li>
+                    <li>Linked List</li>
+                    <li>Recursion & Trees</li>
+                    <li>Graph & DP basics</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3>Final Projects (Stop Here)</h3>
+                <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Portfolio Website</span></label>
+                <label class="checkbox-label"><input type="checkbox" class="trackable"><span>To-Do App</span></label>
+                <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Weather App</span></label>
+                <label class="checkbox-label"><input type="checkbox" class="trackable"><span>React Weather App</span></label>
+                <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Spring Boot CRUD</span></label>
+                <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Full Stack Auth + CRUD</span></label>
+                <label class="checkbox-label"><input type="checkbox" class="trackable"><span>AI Chatbot</span></label>
+                <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Resume Analyzer</span></label>
+                <label class="checkbox-label"><input type="checkbox" class="trackable"><span>RAG Knowledge Base</span></label>
+            </div>
+            
+            <div class="warning-box">
+                <h4>Strictly Ignore</h4>
+                <p style="font-size: 0.85rem;">Deep MERN, deep Next.js, deep AWS, deep TypeScript, heavy ML theory, random certificates.</p>
+            </div>
+        </aside>
+
+        <!-- Main Checklist -->
+        <main class="main-content">
+            
+            <!-- Month 1 -->
+            <div class="month-card">
+                <h2>June 19–30, 2026: Web Foundation</h2>
+                <p class="month-goal">Goal: Build the base and your portfolio site.</p>
+                <div class="check-grid">
+                    <div class="check-group">
+                        <h4>Learn</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>HTML & CSS fundamentals</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Flexbox & Grid</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Responsive design</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Git and GitHub</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Basic JavaScript</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Build</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Portfolio website</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>GitHub profile setup</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Output</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>1 live portfolio site</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>GitHub profile ready</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Clean README for portfolio</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 2 -->
+            <div class="month-card">
+                <h2>July 2026: JavaScript Mastery + Small Projects</h2>
+                <p class="month-goal">Goal: Become comfortable with JavaScript.</p>
+                <div class="check-grid">
+                    <div class="check-group">
+                        <h4>Learn</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>DOM & Events</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>ES6 (Arrays, Objects, Functions)</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Async basics & Fetch API</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Build & Daily</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>To-Do App</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Weather App using API</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Daily DSA habit maintained</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Output</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>2 deployed JS projects</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Strong JS basics</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>DSA streak properly started</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 3 -->
+            <div class="month-card">
+                <h2>August 2026: React Foundation</h2>
+                <p class="month-goal">Goal: Get good at React, not just "watch React."</p>
+                <div class="check-grid">
+                    <div class="check-group">
+                        <h4>Learn</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Components & Props</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>State & Hooks</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Forms & React Router</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>API Integration & Reusable Components</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Build</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>React Weather App</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>1 more small React app (optional)</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Output</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>1 deployed React app</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Solid React basics</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Stronger frontend confidence</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 4 -->
+            <div class="month-card">
+                <h2>September 2026: Internship Prep</h2>
+                <p class="month-goal">Goal: Stop acting like a student, start acting like a candidate.</p>
+                <div class="check-grid">
+                    <div class="check-group">
+                        <h4>Improve & Practice</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>GitHub READMEs & Project Docs</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>LinkedIn profile & Resume v1</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Mock interviews & Aptitude basics</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Communication answers</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Apply</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Apply to 20+ internships/week</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Output</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>2-3 deployed projects total</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Professional LinkedIn & Resume v1</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Aggressive applications started</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 5 -->
+            <div class="month-card">
+                <h2>October 2026: Core Java</h2>
+                <p class="month-goal">Goal: Become strong in Java, where many students are weak.</p>
+                <div class="check-grid">
+                    <div class="check-group">
+                        <h4>Learn</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Java syntax deeply</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>OOP (Inherit, Poly, Abs, Int)</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Collections & Exception Handling</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Multithreading & File handling</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>JDBC basics</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Build</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Small Java mini projects</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Output</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Strong Java foundation</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Java interview readiness started</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Better code problem solving</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 6 -->
+            <div class="month-card">
+                <h2>November 2026: Spring Boot + DB</h2>
+                <p class="month-goal">Goal: Build real backend skill.</p>
+                <div class="check-grid">
+                    <div class="check-group">
+                        <h4>Learn</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Spring Core & Boot</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>REST APIs & Flow</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Validation & Exceptions</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>JPA / Hibernate</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>MySQL (Joins, Indexes, Norm)</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Build</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Spring Boot CRUD Application</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>REST API Project</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Output</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>1 serious backend project</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Backend concepts understood</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Can explain API flow clearly</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 7 -->
+            <div class="month-card">
+                <h2>December 2026: Full Stack Integration</h2>
+                <p class="month-goal">Goal: Connect frontend and backend properly.</p>
+                <div class="check-grid">
+                    <div class="check-group">
+                        <h4>Learn</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Frontend-Backend Integration</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Auth, Cookies, JWT basics</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Deployment Flow & Docker basics</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>System Design & Networking basics</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Build</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Full-stack app with Login & CRUD</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Connect React + Spring Boot + MySQL</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Output</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>1 complete full-stack project</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Deployment knowledge gained</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Better project explanation skills</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 8 -->
+            <div class="month-card">
+                <h2>January 2027: AI Foundation</h2>
+                <p class="month-goal">Goal: Add AI in the right way.</p>
+                <div class="check-grid">
+                    <div class="check-group">
+                        <h4>Learn</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Python, NumPy, Pandas basics</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Scikit-learn basics</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>OpenAI API & Prompts basics</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Embeddings basics</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Build</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Simple ML mini project</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>First AI API Integration</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Output</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>AI basics for product building</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>1 AI-enabled feature working</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>No fake "AI", only practical use</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 9 -->
+            <div class="month-card">
+                <h2>February 2027: AI Engineering Basics</h2>
+                <p class="month-goal">Goal: Learn what helps in AI full stack jobs.</p>
+                <div class="check-grid">
+                    <div class="check-group">
+                        <h4>Learn</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>LLM concepts & Embeddings</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Vector DBs (ChromaDB/Pinecone)</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>LangChain basics</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>RAG basics</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Build</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Knowledge base chatbot</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>RAG Project</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Output</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>1 solid AI project</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Chatbot working on custom data</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Real AI feature, not a toy</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 10 -->
+            <div class="month-card">
+                <h2>March 2027: AI Full Stack Projects</h2>
+                <p class="month-goal">Goal: Combine Frontend, Backend & AI into hireable projects.</p>
+                <div class="check-grid">
+                    <div class="check-group">
+                        <h4>Build</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>AI Chatbot App</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Resume Analyzer</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>AI Portfolio Feature</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Deploy everything properly</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Also Do</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Docker & Deployment revision</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Resume finalization</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>GitHub cleanup</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Output</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>2 AI projects completed</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Deployment done</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Portfolio looks serious</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 11 -->
+            <div class="month-card">
+                <h2>April 2027: Placement Mode</h2>
+                <p class="month-goal">Goal: Stop learning new things. Start winning interviews.</p>
+                <div class="check-grid">
+                    <div class="check-group">
+                        <h4>Focus Only On</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>DSA, Java, Spring Boot, SQL revision</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Aptitude, OS, DBMS, CN</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>HR Answers & Mock Interviews</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Job Applications</span></label>
+                    </div>
+                    <div class="check-group">
+                        <h4>Output</h4>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Polished resume & final portfolio</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>5-6 projects total</span></label>
+                        <label class="checkbox-label"><input type="checkbox" class="trackable"><span>Interview-ready profile</span></label>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('.trackable');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+
+            // Generate unique IDs for checkboxes that don't have them
+            checkboxes.forEach((cb, index) => {
+                if(!cb.id) cb.id = 'roadmap-task-' + index;
+                
+                // Load saved state
+                const savedState = localStorage.getItem(cb.id);
+                if (savedState === 'true') {
+                    cb.checked = true;
+                }
+
+                // Add event listener
+                cb.addEventListener('change', () => {
+                    localStorage.setItem(cb.id, cb.checked);
+                    updateProgress();
+                });
+            });
+
+            function updateProgress() {
+                const total = checkboxes.length;
+                const checked = document.querySelectorAll('.trackable:checked').length;
+                const percentage = total === 0 ? 0 : Math.round((checked / total) * 100);
+                
+                progressBar.style.width = percentage + '%';
+                progressText.innerText = percentage + '% Completed';
+            }
+
+            // Initial calculation
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
